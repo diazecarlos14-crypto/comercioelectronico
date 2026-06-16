@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="es-HN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TiendaNova — Tecnología confiable para Honduras</title>
+<meta name="description" content="TiendaNova: laptops, smartphones, routers y accesorios tecnológicos en Honduras. Catálogo, carrito y cotización directa por WhatsApp.">
+
+<style>
+/* ========================================================
+   TIENDANOVA — DESIGN TOKENS
+   Paleta: Blanco / Gris claro / Azul tecnológico / Negro suave
+   Tipografía: Sora (display) + Inter (texto) + JetBrains Mono (datos/specs)
+   ======================================================== */
+:root{
+  --bg:#f7f8fa;
+  --bg-alt:#eef1f5;
+  --surface:#ffffff;
+  --ink:#11151c;
+  --ink-soft:#4a5263;
+  --line:#e1e5eb;
+  --blue:#1f5eff;
+  --blue-deep:#0f3fc9;
+  --blue-soft:#eaf0ff;
+  --ok:#1c8a5b;
+  --ok-bg:#e8f7ef;
+  --offer:#d6451f;
+  --offer-bg:#fdece5;
+  --radius-lg:18px;
+  --radius-md:12px;
+  --radius-sm:8px;
+  --shadow-sm:0 1px 2px rgba(17,21,28,.04), 0 1px 1px rgba(17,21,28,.03);
+  --shadow-md:0 8px 24px rgba(17,21,28,.07);
+  --shadow-lg:0 20px 48px rgba(17,21,28,.12);
+  --maxw:1240px;
+  --font-display:'Sora', system-ui, sans-serif;
+  --font-body:'Inter', system-ui, sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none;}
+ul{list-style:none;}
+:focus-visible{outline:3px solid var(--blue); outline-offset:2px; border-radius:4px;}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+.section{padding:88px 0;}
+.section-tight{padding:56px 0;}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:.72rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--blue);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--blue); display:inline-block;}
+h1,h2,h3,h4{font-family:var(--font-display); letter-spacing:-0.01em; color:var(--ink);}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem); font-weight:700; margin-bottom:14px;}
+.lead{color:var(--ink-soft); font-size:1.05rem; max-width:640px;}
+.section-head{margin-bottom:44px;}
+
+/* ---------- visually hidden (a11y) ---------- */
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+/* ---------- Skip link ---------- */
+.skip-link{position:absolute; left:-999px; top:8px; background:var(--ink); color:#fff; padding:10px 16px; border-radius:8px; z-index:9999;}
+.skip-link:focus{left:8px;}
+
+/* ============ HEADER / NAV ============ */
+header{
+  position:sticky; top:0; z-index:500;
+  background:rgba(247,248,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:var(--maxw); margin:0 auto; padding:14px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.18rem; color:var(--ink);}
+.brand-mark{
+  width:34px; height:34px; border-radius:9px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-deep));
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-weight:800; font-size:.95rem;
+  box-shadow:var(--shadow-sm);
+}
+.nav-links{display:flex; gap:28px; align-items:center;}
+.nav-links a{
+  font-size:.92rem; font-weight:600; color:var(--ink-soft);
+  position:relative; padding:6px 2px; transition:color .2s ease;
+}
+.nav-links a:hover, .nav-links a:focus-visible{color:var(--ink);}
+.nav-links a::after{
+  content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0%;
+  background:var(--blue); transition:width .25s ease;
+}
+.nav-links a:hover::after{width:100%;}
+.nav-actions{display:flex; align-items:center; gap:14px;}
+.cart-btn{
+  position:relative; display:flex; align-items:center; gap:8px;
+  background:var(--ink); color:#fff; padding:10px 16px; border-radius:999px;
+  font-weight:600; font-size:.88rem; transition:transform .15s ease, background .2s ease;
+}
+.cart-btn:hover{transform:translateY(-1px); background:var(--blue-deep);}
+.cart-count{
+  background:var(--blue); color:#fff; font-size:.7rem; font-weight:800;
+  border-radius:999px; min-width:18px; height:18px; display:flex; align-items:center; justify-content:center; padding:0 4px;
+}
+.menu-toggle{display:none; font-size:1.5rem; color:var(--ink); background:none;}
+
+@media (max-width:860px){
+  .nav-links{
+    position:fixed; top:64px; left:0; right:0; background:var(--surface);
+    flex-direction:column; align-items:flex-start; padding:18px 24px; gap:16px;
+    border-bottom:1px solid var(--line); box-shadow:var(--shadow-md);
+    transform:translateY(-12px); opacity:0; pointer-events:none; transition:all .22s ease;
+  }
+  .nav-links.open{transform:translateY(0); opacity:1; pointer-events:auto;}
+  .menu-toggle{display:block;}
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(900px 480px at 85% -10%, var(--blue-soft) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg) 100%);
+  padding:96px 0 80px;
+}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;}
+.hero-kicker{
+  font-family:var(--font-mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--blue); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+}
+.status-dot{width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 0 rgba(28,138,91,.6); animation:pulse 2.4s infinite;}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(28,138,91,.45);}
+  70%{box-shadow:0 0 0 8px rgba(28,138,91,0);}
+  100%{box-shadow:0 0 0 0 rgba(28,138,91,0);}
+}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem); line-height:1.08; font-weight:800; margin-bottom:20px;}
+.hero h1 span{color:var(--blue);}
+.hero p.lead{font-size:1.12rem; margin-bottom:32px;}
+.hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  padding:14px 26px; border-radius:999px; font-weight:700; font-size:.94rem;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn-primary{background:var(--blue); color:#fff; box-shadow:0 10px 24px rgba(31,94,255,.28);}
+.btn-primary:hover{transform:translateY(-2px); background:var(--blue-deep); box-shadow:0 14px 28px rgba(31,94,255,.34);}
+.btn-ghost{background:var(--surface); color:var(--ink); border:1px solid var(--line);}
+.btn-ghost:hover{transform:translateY(-2px); border-color:var(--ink);}
+.btn-whatsapp{background:#1c8a5b; color:#fff;}
+.btn-whatsapp:hover{transform:translateY(-2px); background:#166b46;}
+.btn-sm{padding:9px 16px; font-size:.82rem;}
+.btn-block{width:100%;}
+
+.hero-stats{display:flex; gap:28px; margin-top:40px; flex-wrap:wrap;}
+.hero-stat b{font-family:var(--font-display); font-size:1.5rem; display:block; color:var(--ink);}
+.hero-stat span{font-size:.8rem; color:var(--ink-soft);}
+
+.hero-visual{position:relative;}
+.hero-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lg); padding:22px; transform:rotate(1.2deg);
+  animation:floaty 6s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:rotate(1.2deg) translateY(0);} 50%{transform:rotate(1.2deg) translateY(-8px);}}
+.hero-card img{border-radius:var(--radius-md); margin-bottom:14px; aspect-ratio:4/3; object-fit:cover; width:100%;}
+.hero-card-row{display:flex; justify-content:space-between; align-items:center;}
+.hero-card-row b{font-family:var(--font-display);}
+.mini-chip{
+  position:absolute; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
+  box-shadow:var(--shadow-md); padding:10px 14px; display:flex; gap:10px; align-items:center; font-size:.82rem; font-weight:600;
+}
+.mini-chip.a{top:-18px; right:-10px; animation:floaty 5s ease-in-out infinite; animation-delay:.4s;}
+.mini-chip.b{bottom:-22px; left:-18px; animation:floaty 7s ease-in-out infinite; animation-delay:.8s;}
+.chip-dot{width:8px; height:8px; border-radius:50%; background:var(--ok);}
+
+/* ============ BENEFITS ============ */
+.benefits-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+.benefit-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
+  padding:26px 22px; box-shadow:var(--shadow-sm); transition:transform .2s ease, box-shadow .2s ease;
+}
+.benefit-card:hover{transform:translateY(-5px); box-shadow:var(--shadow-md);}
+.benefit-icon{
+  width:46px; height:46px; border-radius:11px; background:var(--blue-soft); color:var(--blue);
+  display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:1.3rem;
+}
+.benefit-card h3{font-size:1.02rem; margin-bottom:6px;}
+.benefit-card p{font-size:.88rem; color:var(--ink-soft);}
+
+@media (max-width:980px){.benefits-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.benefits-grid{grid-template-columns:1fr;}}
+
+/* ============ FEATURED PRODUCTS (home) ============ */
+.section-alt{background:var(--bg-alt);}
+.row-between{display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap;}
+
+/* ============ PRODUCT CARD (shared) ============ */
+.product-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+@media (max-width:1080px){.product-grid{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:760px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:480px){.product-grid{grid-template-columns:1fr;}}
+
+.product-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md);
+  overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .22s ease, box-shadow .22s ease;
+  display:flex; flex-direction:column; opacity:0; animation:cardIn .5s ease forwards;
+}
+@keyframes cardIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+.product-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-md);}
+.product-media{position:relative; aspect-ratio:1/1; background:var(--bg-alt); overflow:hidden;}
+.product-media img{width:100%; height:100%; object-fit:cover; transition:transform .4s ease;}
+.product-card:hover .product-media img{transform:scale(1.06);}
+.badge{
+  position:absolute; top:12px; left:12px; font-size:.68rem; font-weight:800; letter-spacing:.03em;
+  padding:5px 10px; border-radius:999px; text-transform:uppercase;
+}
+.badge-ok{background:var(--ok-bg); color:var(--ok);}
+.badge-offer{background:var(--offer-bg); color:var(--offer);}
+.product-body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:6px; flex:1;}
+.product-brand{font-family:var(--font-mono); font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft);}
+.product-name{font-family:var(--font-display); font-weight:700; font-size:1rem; line-height:1.3;}
+.product-desc{font-size:.83rem; color:var(--ink-soft); flex:1;}
+.product-price-row{display:flex; align-items:baseline; gap:8px; margin-top:6px;}
+.product-price{font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:var(--ink);}
+.product-price-old{font-size:.8rem; color:#9aa3b2; text-decoration:line-through;}
+.product-actions{display:flex; gap:8px; margin-top:12px;}
+.icon-btn{
+  width:40px; height:40px; min-width:40px; border-radius:var(--radius-sm); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--ink-soft);
+  transition:all .18s ease;
+}
+.icon-btn:hover{border-color:var(--ok); color:var(--ok); background:var(--ok-bg);}
+.add-btn{
+  flex:1; background:var(--ink); color:#fff; border-radius:var(--radius-sm); font-weight:700; font-size:.84rem;
+  display:flex; align-items:center; justify-content:center; gap:6px; padding:0 10px; transition:background .2s ease, transform .15s ease;
+}
+.add-btn:hover{background:var(--blue); transform:translateY(-1px);}
+.add-btn.added{background:var(--ok);}
+
+/* ============ STORE TOOLBAR ============ */
+.store-hero{padding:72px 0 32px; background:linear-gradient(180deg,var(--bg-alt),var(--bg));}
+.toolbar{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm); padding:18px; display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:14px; margin-top:28px;
+}
+@media (max-width:920px){.toolbar{grid-template-columns:1fr 1fr;}}
+@media (max-width:560px){.toolbar{grid-template-columns:1fr;}}
+.field label{font-size:.74rem; font-weight:700; color:var(--ink-soft); display:block; margin-bottom:6px; text-transform:uppercase; letter-spacing:.04em;}
+.field input, .field select{
+  width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:var(--radius-sm);
+  font-family:inherit; font-size:.9rem; background:var(--bg); color:var(--ink); transition:border-color .2s ease;
+}
+.field input:focus, .field select:focus{border-color:var(--blue); outline:none;}
+.search-field{position:relative;}
+.search-field input{padding-left:38px;}
+.search-icon{position:absolute; left:12px; top:38px; color:var(--ink-soft); font-size:.95rem;}
+
+.results-bar{display:flex; justify-content:space-between; align-items:center; margin:28px 0 20px; flex-wrap:wrap; gap:10px;}
+.results-count{font-size:.88rem; color:var(--ink-soft);}
+.chip-clear{font-size:.82rem; color:var(--blue); font-weight:700;}
+.chip-clear:hover{text-decoration:underline;}
+.empty-state{
+  text-align:center; padding:64px 20px; color:var(--ink-soft); background:var(--surface);
+  border:1px dashed var(--line); border-radius:var(--radius-lg);
+}
+.empty-state .ic{font-size:2.2rem; margin-bottom:10px;}
+
+/* ============ SOBRE NOSOTROS ============ */
+.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr; gap:36px;}}
+.timeline{position:relative; padding-left:28px; border-left:2px solid var(--line); display:flex; flex-direction:column; gap:26px;}
+.timeline-item{position:relative;}
+.timeline-item::before{
+  content:""; position:absolute; left:-34px; top:2px; width:12px; height:12px; border-radius:50%;
+  background:var(--blue); border:3px solid var(--bg);
+}
+.timeline-item h4{font-size:.98rem; margin-bottom:4px;}
+.timeline-item p{font-size:.86rem; color:var(--ink-soft);}
+.timeline-item time{font-family:var(--font-mono); font-size:.72rem; color:var(--blue); text-transform:uppercase;}
+
+.pillars{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;}
+@media (max-width:480px){.pillars{grid-template-columns:1fr;}}
+.pillar{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:18px; box-shadow:var(--shadow-sm);}
+.pillar h4{font-size:.92rem; margin-bottom:5px;}
+.pillar p{font-size:.82rem; color:var(--ink-soft);}
+
+.testimonials{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:46px;}
+@media (max-width:900px){.testimonials{grid-template-columns:1fr;}}
+.testi-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-md); padding:22px; box-shadow:var(--shadow-sm);}
+.testi-stars{color:#f5a623; font-size:.85rem; margin-bottom:10px; letter-spacing:2px;}
+.testi-card p{font-size:.88rem; color:var(--ink-soft); margin-bottom:14px;}
+.testi-person{display:flex; align-items:center; gap:10px;}
+.testi-avatar{width:36px; height:36px; border-radius:50%; background:var(--blue-soft); color:var(--blue); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.82rem;}
+.testi-person b{font-size:.85rem; display:block;}
+.testi-person span{font-size:.74rem; color:var(--ink-soft);}
+
+/* ============ CONTACTO ============ */
+.contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px;}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr; gap:36px;}}
+.contact-info-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:28px; box-shadow:var(--shadow-sm);}
+.contact-row{display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--line);}
+.contact-row:last-child{border-bottom:none;}
+.contact-ic{width:38px; height:38px; border-radius:10px; background:var(--blue-soft); color:var(--blue); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.contact-row h4{font-size:.86rem; margin-bottom:3px;}
+.contact-row p, .contact-row a{font-size:.86rem; color:var(--ink-soft);}
+.contact-row a:hover{color:var(--blue);}
+
+.form-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:30px; box-shadow:var(--shadow-sm);}
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+@media (max-width:540px){.form-grid{grid-template-columns:1fr;}}
+.form-grid .full{grid-column:1/-1;}
+.field-label{font-size:.78rem; font-weight:700; margin-bottom:6px; display:block; color:var(--ink);}
+textarea{
+  width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:var(--radius-sm);
+  font-family:inherit; font-size:.9rem; resize:vertical; min-height:110px; background:var(--bg);
+}
+textarea:focus, .form-grid input:focus{border-color:var(--blue); outline:none;}
+.form-grid input{
+  width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:var(--radius-sm);
+  font-family:inherit; font-size:.9rem; background:var(--bg);
+}
+.form-note{font-size:.78rem; color:var(--ink-soft); margin-top:12px;}
+.form-success{
+  display:none; background:var(--ok-bg); color:var(--ok); border-radius:var(--radius-sm);
+  padding:14px 16px; font-size:.86rem; font-weight:600; margin-top:14px; align-items:center; gap:8px;
+}
+.form-success.show{display:flex; animation:cardIn .3s ease;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink); color:#cdd3df; padding:56px 0 28px; margin-top:40px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr; gap:30px;}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr;}}
+.footer-brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; color:#fff; margin-bottom:12px;}
+footer p{font-size:.85rem; line-height:1.6; color:#9aa3b8;}
+footer h5{color:#fff; font-size:.82rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px;}
+footer ul{display:flex; flex-direction:column; gap:9px;}
+footer ul a{font-size:.86rem; color:#9aa3b8; transition:color .2s ease;}
+footer ul a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid #232938; margin-top:40px; padding-top:22px; display:flex; justify-content:space-between;
+  flex-wrap:wrap; gap:10px; font-size:.78rem; color:#7c8499;
+}
+
+/* ============ CARRITO (drawer) ============ */
+.overlay{
+  position:fixed; inset:0; background:rgba(10,12,18,.45); backdrop-filter:blur(2px);
+  opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:900;
+}
+.overlay.open{opacity:1; pointer-events:auto;}
+.cart-drawer{
+  position:fixed; top:0; right:0; height:100%; width:min(420px,100%); background:var(--surface);
+  z-index:901; transform:translateX(100%); transition:transform .32s cubic-bezier(.2,.9,.2,1);
+  display:flex; flex-direction:column; box-shadow:-20px 0 50px rgba(0,0,0,.18);
+}
+.cart-drawer.open{transform:translateX(0);}
+.cart-head{display:flex; justify-content:space-between; align-items:center; padding:20px 22px; border-bottom:1px solid var(--line);}
+.cart-head h3{font-size:1.1rem;}
+.cart-close{font-size:1.3rem; color:var(--ink-soft); width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+.cart-close:hover{background:var(--bg-alt);}
+.cart-items{flex:1; overflow-y:auto; padding:14px 22px;}
+.cart-item{display:flex; gap:12px; padding:14px 0; border-bottom:1px solid var(--line);}
+.cart-item img{width:64px; height:64px; border-radius:var(--radius-sm); object-fit:cover; background:var(--bg-alt);}
+.cart-item-info{flex:1; display:flex; flex-direction:column; gap:4px;}
+.cart-item-info b{font-size:.88rem; font-family:var(--font-display);}
+.cart-item-info span{font-size:.76rem; color:var(--ink-soft);}
+.qty-row{display:flex; align-items:center; gap:10px; margin-top:4px;}
+.qty-btn{width:26px; height:26px; border-radius:7px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--ink-soft);}
+.qty-btn:hover{border-color:var(--blue); color:var(--blue);}
+.qty-val{font-weight:700; font-size:.86rem; min-width:18px; text-align:center;}
+.remove-link{font-size:.76rem; color:var(--offer); font-weight:600; margin-left:auto;}
+.remove-link:hover{text-decoration:underline;}
+.cart-empty{text-align:center; padding:50px 10px; color:var(--ink-soft);}
+.cart-empty .ic{font-size:2.4rem; margin-bottom:12px;}
+.cart-foot{padding:20px 22px; border-top:1px solid var(--line); background:var(--bg-alt);}
+.cart-line{display:flex; justify-content:space-between; font-size:.88rem; color:var(--ink-soft); margin-bottom:6px;}
+.cart-total-line{display:flex; justify-content:space-between; font-family:var(--font-display); font-weight:800; font-size:1.18rem; margin:10px 0 16px; color:var(--ink);}
+
+/* ============ TOAST ============ */
+.toast{
+  position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--ink); color:#fff; padding:13px 22px; border-radius:999px; font-size:.86rem; font-weight:600;
+  display:flex; align-items:center; gap:10px; opacity:0; pointer-events:none; transition:all .3s ease; z-index:1000;
+  box-shadow:var(--shadow-lg);
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto;}
+.toast .dot{width:8px; height:8px; border-radius:50%; background:var(--ok);}
+
+/* ============ WHATSAPP FAB ============ */
+.wa-fab{
+  position:fixed; bottom:24px; right:24px; width:58px; height:58px; border-radius:50%;
+  background:#1c8a5b; color:#fff; display:flex; align-items:center; justify-content:center;
+  font-size:1.6rem; box-shadow:0 12px 28px rgba(28,138,91,.38); z-index:600; transition:transform .2s ease;
+}
+.wa-fab:hover{transform:scale(1.08);}
+
+/* utility */
+.hidden{display:none !important;}
+.page{display:none;}
+.page.active{display:block; animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;} to{opacity:1;}}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Saltar al contenido principal</a>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <nav class="nav">
+    <a href="#" class="brand" onclick="showPage('home');return false;">
+      <span class="brand-mark">TN</span> TiendaNova
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home');closeMenu();return false;">Inicio</a></li>
+      <li><a href="#" onclick="showPage('about');closeMenu();return false;">Quiénes somos</a></li>
+      <li><a href="#" onclick="showPage('store');closeMenu();return false;">Catálogo</a></li>
+      <li><a href="#" onclick="showPage('contact');closeMenu();return false;">Contáctanos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="openCart()" aria-label="Abrir carrito">
+        🛒 <span class="vh">Carrito,</span> <span id="cartCount" class="cart-count">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-kicker"><span class="status-dot"></span> Infraestructura estable · 99.9% disponibilidad</div>
+        <h1>Tecnología confiable, accesible y lista para tu vida digital <span>en Honduras</span></h1>
+        <p class="lead">Laptops, smartphones, routers y accesorios originales, con soporte técnico real y una tienda construida para no caerse — ni en Black Friday.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="showPage('store')">Ver catálogo →</button>
+          <a class="btn btn-ghost" href="#" onclick="showPage('about');return false;">Conoce nuestra historia</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>+1,200</b><span>Pedidos entregados</span></div>
+          <div class="hero-stat"><b>18</b><span>Marcas originales</span></div>
+          <div class="hero-stat"><b>24h</b><span>Respuesta por WhatsApp</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=900&auto=format&fit=crop" alt="Laptop moderna sobre escritorio">
+          <div class="hero-card-row">
+            <div>
+              <div class="product-brand">ULTRABOOK · NOVATECH</div>
+              <b>NovaBook Air 14"</b>
+            </div>
+            <span class="badge badge-ok" style="position:static;">Disponible</span>
+          </div>
+        </div>
+        <div class="mini-chip a"><span class="chip-dot"></span> Stress test superado</div>
+        <div class="mini-chip b">⚡ CDN + caché activos</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center; max-width:620px; margin:0 auto 44px;">
+        <span class="eyebrow" style="justify-content:center;">Por qué TiendaNova</span>
+        <h2>Una tienda reconstruida para soportar la demanda real</h2>
+        <p class="lead" style="margin:0 auto;">Cada beneficio nace de una lección técnica aprendida tras nuestro colapso de Black Friday.</p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon">🛡️</div>
+          <h3>Garantía en productos</h3>
+          <p>Todos los equipos incluyen garantía oficial del fabricante o de TiendaNova.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">📦</div>
+          <h3>Productos originales importados</h3>
+          <p>Trabajamos solo con distribuidores autorizados, sin clones ni réplicas.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🧑‍💻</div>
+          <h3>Soporte técnico confiable</h3>
+          <p>Asistencia real por WhatsApp y teléfono, antes y después de tu compra.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon">🚚</div>
+          <h3>Envíos rápidos en Honduras</h3>
+          <p>Cobertura nacional con tiempos de entrega claros desde el primer mensaje.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="row-between section-head">
+        <div>
+          <span class="eyebrow">Catálogo</span>
+          <h2>Productos destacados</h2>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#" onclick="showPage('store');return false;">Ver todo el catálogo</a>
+      </div>
+      <div class="product-grid" id="featuredGrid"></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ QUIÉNES SOMOS ============ -->
+<section class="page" id="page-about">
+  <section class="section" style="padding-top:64px;">
+    <div class="wrap">
+      <span class="eyebrow">Nuestra historia</span>
+      <h2 style="max-width:700px;">De un colapso en Black Friday a una infraestructura que no se rinde</h2>
+      <p class="lead" style="max-width:720px;">TiendaNova nació como una tienda en línea de tecnología para Honduras. Durante nuestro primer Black Friday, la demanda superó por completo nuestra arquitectura: hosting compartido, sin CDN, sin monitoreo y sin pruebas de carga. El resultado fue un sitio caído por horas. Esa experiencia, dolorosa pero honesta, se convirtió en el punto de partida de todo lo que somos hoy.</p>
+
+      <div class="about-grid" style="margin-top:56px;">
+        <div>
+          <h3 style="font-size:1.05rem; margin-bottom:22px;">Línea de tiempo del cambio</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <time>Antes</time>
+              <h4>El colapso</h4>
+              <p>Tráfico masivo, plugins sin optimizar y cero monitoreo en tiempo real provocaron caídas prolongadas durante el evento comercial más importante del año.</p>
+            </div>
+            <div class="timeline-item">
+              <time>Diagnóstico</time>
+              <h4>Auditoría técnica completa</h4>
+              <p>Identificamos cuellos de botella reales: ausencia de CDN, falta de stress test y una arquitectura incapaz de escalar bajo demanda.</p>
+            </div>
+            <div class="timeline-item">
+              <time>Reconstrucción</time>
+              <h4>MVP ligero y escalable</h4>
+              <p>Rediseñamos la experiencia priorizando rendimiento: código liviano, render dinámico y una arquitectura pensada para picos de tráfico.</p>
+            </div>
+            <div class="timeline-item">
+              <time>Hoy</time>
+              <h4>Estabilidad como cultura</h4>
+              <p>Cada lanzamiento pasa por revisión de carga y monitoreo activo. La estabilidad ya no es una meta, es un estándar interno.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:1.05rem; margin-bottom:22px;">Nuestro compromiso</h3>
+          <div class="pillars">
+            <div class="pillar"><h4>🏗️ Infraestructura primero</h4><p>Separamos marketing de infraestructura técnica para que las campañas nunca comprometan la estabilidad.</p></div>
+            <div class="pillar"><h4>📈 Escalabilidad real</h4><p>Diseñamos pensando en picos de tráfico, no en el promedio de un día normal.</p></div>
+            <div class="pillar"><h4>🔍 Transparencia</h4><p>Comunicamos tiempos de entrega y disponibilidad de forma clara, sin promesas vacías.</p></div>
+            <div class="pillar"><h4>🤝 Confianza a largo plazo</h4><p>Preferimos una relación honesta con cada cliente sobre una venta apresurada.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:64px; text-align:center;">
+        <span class="eyebrow" style="justify-content:center;">Testimonios</span>
+        <h2>Lo que dicen quienes ya compraron</h2>
+      </div>
+      <div class="testimonials">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Pedí un router por WhatsApp y me confirmaron disponibilidad el mismo día. La entrega en Tegucigalpa tardó dos días, tal como me dijeron."</p>
+          <div class="testi-person"><div class="testi-avatar">MR</div><div><b>Mario R.</b><span>Tegucigalpa</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Compré una laptop en oferta y el soporte técnico me ayudó a configurarla sin cobrar nada extra. Se nota que cuidan al cliente después de la venta."</p>
+          <div class="testi-person"><div class="testi-avatar">KP</div><div><b>Karla P.</b><span>San Pedro Sula</span></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★☆</div>
+          <p>"El sitio cargó rápido incluso en una promoción especial, algo que no me esperaba después de leer sobre su antiguo Black Friday."</p>
+          <div class="testi-person"><div class="testi-avatar">JL</div><div><b>Jorge L.</b><span>La Ceiba</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CATÁLOGO / TIENDA ============ -->
+<section class="page" id="page-store">
+  <div class="store-hero">
+    <div class="wrap">
+      <span class="eyebrow">Catálogo completo</span>
+      <h2>Encuentra tu próximo equipo</h2>
+      <p class="lead">Filtra por categoría, marca o presupuesto. Cada producto incluye cotización directa por WhatsApp.</p>
+
+      <div class="toolbar">
+        <div class="field search-field">
+          <label for="searchInput">Buscar producto</label>
+          <span class="search-icon">🔎</span>
+          <input type="text" id="searchInput" placeholder="Ej: laptop, router, audífonos..." oninput="renderStore()">
+        </div>
+        <div class="field">
+          <label for="categoryFilter">Categoría</label>
+          <select id="categoryFilter" onchange="renderStore()">
+            <option value="">Todas</option>
+            <option value="laptops">Laptops</option>
+            <option value="moviles">Móviles</option>
+            <option value="accesorios">Accesorios</option>
+            <option value="redes">Redes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="brandFilter">Marca</label>
+          <select id="brandFilter" onchange="renderStore()">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="priceFilter">Precio máximo</label>
+          <select id="priceFilter" onchange="renderStore()">
+            <option value="">Sin límite</option>
+            <option value="3000">Hasta L 3,000</option>
+            <option value="8000">Hasta L 8,000</option>
+            <option value="15000">Hasta L 15,000</option>
+            <option value="30000">Hasta L 30,000</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="results-bar">
+        <span class="results-count" id="resultsCount">Mostrando productos</span>
+        <button class="chip-clear" onclick="clearFilters()">Limpiar filtros ✕</button>
+      </div>
+      <div class="product-grid" id="storeGrid"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <div class="ic">🔍</div>
+        <h3 style="margin-bottom:6px;">No encontramos resultados</h3>
+        <p>Intenta con otra palabra clave o ajusta los filtros.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ CONTÁCTANOS ============ -->
+<section class="page" id="page-contact">
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Hablemos</span>
+      <h2>Contáctanos</h2>
+      <p class="lead" style="margin-bottom:44px;">¿Tienes dudas sobre un producto, garantía o tiempo de entrega? Escríbenos.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <div class="contact-row">
+            <div class="contact-ic">📞</div>
+            <div><h4>Teléfono</h4><p>+504 8858-8623</p></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-ic">💬</div>
+            <div><h4>WhatsApp directo</h4><a href="https://wa.me/50488588623?text=Hola%20TiendaNova%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">+504 8858-8623</a></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-ic">✉️</div>
+            <div><h4>Correo</h4><p>contacto@tiendanova.hn</p></div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-ic">📍</div>
+            <div><h4>Ubicación</h4><p>Col. Palmira, Tegucigalpa, Honduras</p></div>
+          </div>
+          <a class="btn btn-whatsapp btn-block" style="margin-top:18px;" href="https://wa.me/50488588623?text=Hola%20TiendaNova%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">💬 Escribir por WhatsApp</a>
+        </div>
+
+        <form class="form-card" id="contactForm" onsubmit="handleContactSubmit(event)">
+          <div class="form-grid">
+            <div class="full">
+              <label class="field-label" for="cName">Nombre completo</label>
+              <input id="cName" type="text" required placeholder="Tu nombre">
+            </div>
+            <div>
+              <label class="field-label" for="cEmail">Correo</label>
+              <input id="cEmail" type="email" required placeholder="tucorreo@ejemplo.com">
+            </div>
+            <div>
+              <label class="field-label" for="cPhone">Teléfono</label>
+              <input id="cPhone" type="tel" required placeholder="+504 0000-0000">
+            </div>
+            <div class="full">
+              <label class="field-label" for="cMsg">Mensaje</label>
+              <textarea id="cMsg" required placeholder="Cuéntanos qué necesitas..."></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px;">Enviar mensaje</button>
+          <p class="form-note">Este formulario es una simulación del MVP. Para una respuesta inmediata, usa el botón de WhatsApp.</p>
+          <div class="form-success" id="formSuccess">✅ Mensaje simulado enviado. Te contactaremos pronto.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">TN</span> TiendaNova</div>
+        <p>Tecnología confiable, accesible y lista para tu vida digital en Honduras. Reconstruida desde la infraestructura hacia arriba.</p>
+      </div>
+      <div>
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('home');return false;">Inicio</a></li>
+          <li><a href="#" onclick="showPage('about');return false;">Quiénes somos</a></li>
+          <li><a href="#" onclick="showPage('store');return false;">Catálogo</a></li>
+          <li><a href="#" onclick="showPage('contact');return false;">Contáctanos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Categorías</h5>
+        <ul>
+          <li><a href="#" onclick="showPage('store');setTimeout(()=>{document.getElementById('categoryFilter').value='laptops';renderStore();},50);return false;">Laptops</a></li>
+          <li><a href="#" onclick="showPage('store');setTimeout(()=>{document.getElementById('categoryFilter').value='moviles';renderStore();},50);return false;">Móviles</a></li>
+          <li><a href="#" onclick="showPage('store');setTimeout(()=>{document.getElementById('categoryFilter').value='redes';renderStore();},50);return false;">Redes</a></li>
+          <li><a href="#" onclick="showPage('store');setTimeout(()=>{document.getElementById('categoryFilter').value='accesorios';renderStore();},50);return false;">Accesorios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contacto</h5>
+        <ul>
+          <li>+504 8858-8623</li>
+          <li>contacto@tiendanova.hn</li>
+          <li>Tegucigalpa, Honduras</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TiendaNova. Todos los derechos reservados.</span>
+      <span>MVP construido con HTML, CSS y JavaScript vanilla.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CARRITO (drawer) ============ -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+  <div class="cart-head">
+    <h3>🛒 Tu carrito</h3>
+    <button class="cart-close" onclick="closeCart()" aria-label="Cerrar carrito">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="cart-line"><span>Subtotal</span><span id="cartSubtotal">L 0.00</span></div>
+    <div class="cart-total-line"><span>Total</span><span id="cartTotal">L 0.00</span></div>
+    <button class="btn btn-whatsapp btn-block" onclick="checkoutWhatsApp()">Finalizar compra por WhatsApp →</button>
+  </div>
+</aside>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast"><span class="dot"></span><span id="toastMsg">Producto agregado</span></div>
+
+<!-- ============ WHATSAPP FAB ============ -->
+<a class="wa-fab" href="https://wa.me/50488588623?text=Hola%20TiendaNova%2C%20quisiera%20más%20información." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">💬</a>
+
+<script>
+/* ========================================================
+   TIENDANOVA — JAVASCRIPT VANILLA
+   Arquitectura ligera: sin frameworks, render dinámico,
+   localStorage para persistencia del carrito.
+   ======================================================== */
+
+// ---------- DATA: catálogo de productos ----------
+const PRODUCTS = [
+  { id:"TN-001", name:"NovaBook Air 14\"", brand:"NovaTech", category:"laptops", price:14999, oldPrice:null, status:"ok",
+    desc:"Laptop ultraligera, 8GB RAM, 256GB SSD, ideal para trabajo y estudio.",
+    img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-002", name:"NovaBook Pro 15\"", brand:"NovaTech", category:"laptops", price:22999, oldPrice:26999, status:"offer",
+    desc:"Procesador de alto rendimiento, 16GB RAM, 512GB SSD, pantalla Full HD.",
+    img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-003", name:"Galaxy Spark X5", brand:"Spark", category:"moviles", price:8499, oldPrice:null, status:"ok",
+    desc:"Smartphone 128GB, cámara triple 64MP, batería de larga duración.",
+    img:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-004", name:"Galaxy Spark X3 Lite", brand:"Spark", category:"moviles", price:5299, oldPrice:6299, status:"offer",
+    desc:"Smartphone económico 64GB, pantalla de 6.5\", ideal para uso diario.",
+    img:"https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-005", name:"AirSound Pro", brand:"SoundWave", category:"accesorios", price:1899, oldPrice:null, status:"ok",
+    desc:"Audífonos inalámbricos con cancelación de ruido y estuche de carga.",
+    img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-006", name:"PowerCharge 20K", brand:"VoltCore", category:"accesorios", price:990, oldPrice:1290, status:"offer",
+    desc:"Power bank 20,000mAh con carga rápida y doble puerto USB-C.",
+    img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-007", name:"MeshLink AC1900", brand:"NetCore", category:"redes", price:2499, oldPrice:null, status:"ok",
+    desc:"Router doble banda de alta velocidad, ideal para hogares y oficinas.",
+    img:"https://images.unsplash.com/photo-1606904825846-647eb07f5be2?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-008", name:"MeshLink Pod 3-Pack", brand:"NetCore", category:"redes", price:3899, oldPrice:4599, status:"offer",
+    desc:"Sistema mesh de 3 puntos para cobertura WiFi total sin zonas muertas.",
+    img:"https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-009", name:"SmartWatch Pulse 2", brand:"PulseFit", category:"accesorios", price:2299, oldPrice:null, status:"ok",
+    desc:"Reloj inteligente con monitor de ritmo cardíaco y GPS integrado.",
+    img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-010", name:"Galaxy Spark Note 8", brand:"Spark", category:"moviles", price:11999, oldPrice:null, status:"ok",
+    desc:"Smartphone con lápiz digital, 256GB, pantalla AMOLED de 6.8\".",
+    img:"https://images.unsplash.com/photo-1580910051074-3eb694886505?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-011", name:"NovaBook Edu 11\"", brand:"NovaTech", category:"laptops", price:9499, oldPrice:10999, status:"offer",
+    desc:"Laptop liviana para estudiantes, 4GB RAM, 128GB almacenamiento.",
+    img:"https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?q=80&w=600&auto=format&fit=crop" },
+  { id:"TN-012", name:"KeyType Mech RGB", brand:"VoltCore", category:"accesorios", price:1450, oldPrice:null, status:"ok",
+    desc:"Teclado mecánico retroiluminado RGB, switches táctiles silenciosos.",
+    img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?q=80&w=600&auto=format&fit=crop" }
+];
+
+const CATEGORY_LABELS = { laptops:"Laptops", moviles:"Móviles", accesorios:"Accesorios", redes:"Redes" };
+const WHATSAPP_NUMBER = "50488588623";
+
+// ---------- helpers ----------
+const lempiras = (n) => "L " + n.toLocaleString("es-HN", { minimumFractionDigits:2, maximumFractionDigits:2 });
+const $ = (id) => document.getElementById(id);
+
+// ---------- navegación entre páginas ----------
+function showPage(name){
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  $("page-" + name).classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+  if(name === "store") renderStore();
+}
+function toggleMenu(){ $("navLinks").classList.toggle("open"); }
+function closeMenu(){ $("navLinks").classList.remove("open"); }
+
+// ---------- carrito: estado + persistencia ----------
+let cart = JSON.parse(localStorage.getItem("tiendanova_cart") || "[]");
+
+function saveCart(){
+  localStorage.setItem("tiendanova_cart", JSON.stringify(cart));
+  updateCartCount();
+  renderCartDrawer();
+}
+function updateCartCount(){
+  const count = cart.reduce((sum,i) => sum + i.qty, 0);
+  $("cartCount").textContent = count;
+}
+function addToCart(productId){
+  const product = PRODUCTS.find(p => p.id === productId);
+  if(!product) return;
+  const existing = cart.find(i => i.id === productId);
+  if(existing){ existing.qty += 1; } else { cart.push({ id:product.id, qty:1 }); }
+  saveCart();
+  showToast(`${product.name} agregado al carrito`);
+  flashAddButton(productId);
+}
+function changeQty(productId, delta){
+  const item = cart.find(i => i.id === productId);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0){ cart = cart.filter(i => i.id !== productId); }
+  saveCart();
+}
+function removeFromCart(productId){
+  cart = cart.filter(i => i.id !== productId);
+  saveCart();
+}
+function flashAddButton(productId){
+  document.querySelectorAll(`[data-add="${productId}"]`).forEach(btn => {
+    const original = btn.innerHTML;
+    btn.classList.add("added");
+    btn.innerHTML = "✓ Agregado";
+    setTimeout(() => { btn.classList.remove("added"); btn.innerHTML = original; }, 1200);
+  });
+}
+
+function cartLines(){
+  return cart.map(item => {
+    const product = PRODUCTS.find(p => p.id === item.id);
+    return product ? { ...product, qty:item.qty } : null;
+  }).filter(Boolean);
+}
+function cartTotal(){
+  return cartLines().reduce((sum,l) => sum + l.price * l.qty, 0);
+}
+
+function renderCartDrawer(){
+  const lines = cartLines();
+  const container = $("cartItems");
+  if(lines.length === 0){
+    container.innerHTML = `<div class="cart-empty"><div class="ic">🛒</div><p>Tu carrito está vacío.<br>Agrega productos desde el catálogo.</p></div>`;
+    $("cartFoot").style.display = "none";
+    return;
+  }
+  $("cartFoot").style.display = "block";
+  container.innerHTML = lines.map(l => `
+    <div class="cart-item">
+      <img src="${l.img}" alt="${l.name}">
+      <div class="cart-item-info">
+        <b>${l.name}</b>
+        <span>${l.brand} · ${lempiras(l.price)} c/u</span>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty('${l.id}',-1)" aria-label="Disminuir cantidad">−</button>
+          <span class="qty-val">${l.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${l.id}',1)" aria-label="Aumentar cantidad">+</button>
+          <button class="remove-link" onclick="removeFromCart('${l.id}')">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  const total = cartTotal();
+  $("cartSubtotal").textContent = lempiras(total);
+  $("cartTotal").textContent = lempiras(total);
+}
+
+function openCart(){ $("cartDrawer").classList.add("open"); $("overlay").classList.add("open"); renderCartDrawer(); }
+function closeCart(){ $("cartDrawer").classList.remove("open"); $("overlay").classList.remove("open"); }
+
+// ---------- checkout vía WhatsApp ----------
+function checkoutWhatsApp(){
+  const lines = cartLines();
+  if(lines.length === 0){ showToast("Tu carrito está vacío"); return; }
+
+  let msg = "¡Hola TiendaNova! 😊 Quisiera cotizar/comprar los siguientes productos:\n\n";
+  lines.forEach((l,i) => {
+    msg += `${i+1}. ${l.name}\n`;
+    msg += `   Categoría: ${CATEGORY_LABELS[l.category] || l.category}\n`;
+    msg += `   Marca: ${l.brand}\n`;
+    msg += `   Precio: ${lempiras(l.price)} x${l.qty}\n`;
+    msg += `   ID: ${l.id}\n\n`;
+  });
+  msg += `Total general: ${lempiras(cartTotal())}\n\n`;
+  msg += "¿Podrían confirmarme disponibilidad y tiempos de entrega? Quedo atento por llamada o WhatsApp. ¡Gracias!";
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+}
+
+function whatsappForProduct(productId){
+  const p = PRODUCTS.find(pr => pr.id === productId);
+  if(!p) return;
+  let msg = `¡Hola TiendaNova! 😊 Me interesa este producto:\n\n`;
+  msg += `${p.name}\nCategoría: ${CATEGORY_LABELS[p.category]}\nMarca: ${p.brand}\nPrecio: ${lempiras(p.price)}\nID: ${p.id}\n\n`;
+  msg += "¿Podrían confirmarme disponibilidad y tiempos de entrega?";
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+// ---------- toast ----------
+let toastTimer;
+function showToast(message){
+  $("toastMsg").textContent = message;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2400);
+}
+
+// ---------- render de tarjetas de producto ----------
+function productCardHTML(p, index){
+  const badge = p.status === "offer"
+    ? `<span class="badge badge-offer">En oferta</span>`
+    : `<span class="badge badge-ok">Disponible</span>`;
+  const priceHTML = p.oldPrice
+    ? `<span class="product-price">${lempiras(p.price)}</span><span class="product-price-old">${lempiras(p.oldPrice)}</span>`
+    : `<span class="product-price">${lempiras(p.price)}</span>`;
+  return `
+    <article class="product-card" style="animation-delay:${(index % 8) * 0.04}s">
+      <div class="product-media">
+        ${badge}
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+      </div>
+      <div class="product-body">
+        <span class="product-brand">${p.brand} · ${p.id}</span>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-price-row">${priceHTML}</div>
+        <div class="product-actions">
+          <button class="add-btn" data-add="${p.id}" onclick="addToCart('${p.id}')">🛒 Agregar al carrito</button>
+          <button class="icon-btn" onclick="whatsappForProduct('${p.id}')" aria-label="Consultar por WhatsApp">💬</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+// ---------- home: productos destacados ----------
+function renderFeatured(){
+  const featured = PRODUCTS.filter(p => p.status === "offer").slice(0,4);
+  const fallback = featured.length >= 4 ? featured : PRODUCTS.slice(0,4);
+  $("featuredGrid").innerHTML = fallback.map((p,i) => productCardHTML(p,i)).join("");
+}
+
+// ---------- tienda: filtros + búsqueda ----------
+function populateBrandFilter(){
+  const brands = [...new Set(PRODUCTS.map(p => p.brand))].sort();
+  const select = $("brandFilter");
+  brands.forEach(b => {
+    const opt = document.createElement("option");
+    opt.value = b; opt.textContent = b;
+    select.appendChild(opt);
+  });
+}
+
+function renderStore(){
+  const query = $("searchInput").value.trim().toLowerCase();
+  const category = $("categoryFilter").value;
+  const brand = $("brandFilter").value;
+  const maxPrice = parseFloat($("priceFilter").value) || Infinity;
+
+  const filtered = PRODUCTS.filter(p => {
+    const matchesQuery = !query || p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+    const matchesCategory = !category || p.category === category;
+    const matchesBrand = !brand || p.brand === brand;
+    const matchesPrice = p.price <= maxPrice;
+    return matchesQuery && matchesCategory && matchesBrand && matchesPrice;
+  });
+
+  $("resultsCount").textContent = `${filtered.length} producto${filtered.length === 1 ? "" : "s"} encontrado${filtered.length === 1 ? "" : "s"}`;
+
+  if(filtered.length === 0){
+    $("storeGrid").innerHTML = "";
+    $("emptyState").classList.remove("hidden");
+  } else {
+    $("emptyState").classList.add("hidden");
+    $("storeGrid").innerHTML = filtered.map((p,i) => productCardHTML(p,i)).join("");
+  }
+}
+
+function clearFilters(){
+  $("searchInput").value = "";
+  $("categoryFilter").value = "";
+  $("brandFilter").value = "";
+  $("priceFilter").value = "";
+  renderStore();
+}
+
+// ---------- formulario de contacto (simulado) ----------
+function handleContactSubmit(e){
+  e.preventDefault();
+  $("formSuccess").classList.add("show");
+  e.target.reset();
+  setTimeout(() => $("formSuccess").classList.remove("show"), 5000);
+}
+
+// ---------- inicialización ----------
+document.addEventListener("DOMContentLoaded", () => {
+  populateBrandFilter();
+  renderFeatured();
+  renderStore();
+  updateCartCount();
+  renderCartDrawer();
+});
+</script>
+
+</body>
+</html>
